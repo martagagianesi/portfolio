@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Sorgenti pesanti: non servono al sito pubblicato, restano solo in locale.
+# GitHub rifiuta i file oltre i 100 MB e i due video originali li superano.
+img/wemaco/wemaco_dashboard_v03.mp4
+img/wemaco/video app_1.mp4
+img/youty.mov
+
+# Cartelle con gli originali a piena risoluzione (le versioni ottimizzate
+# usate dalle pagine stanno nelle cartelle senza spazi)
+img/marmi e graniti/
+img/libreria online/
+img/affitti milano/
+
+# Documenti di partenza
+doc/
+
+# Backup della vecchia home
+index.backup.html
+
+# PNG originali dei pannelli: sostituiti dalle versioni .jpg ottimizzate
+img/affitti-home.png
+img/libreria-home.png
+img/portale-fiscale.png
+img/wemaco-dashboard.png
