@@ -354,7 +354,10 @@ nav {
 .gg-side .gi { border-radius: 12px; background: #111; }
 .gg-side .gi-desk  { aspect-ratio: 1920 / 931; }
 .gg-side .gi-phone { aspect-ratio: 540 / 960; }
-.gg-side .gvid { object-fit: cover; }
+/* contenimento invece di riempimento: nella pagina la cornice ha gia' il
+   rapporto del video, quindi non cambia nulla, ma a schermo intero il
+   verticale non viene piu' tagliato ai lati */
+.gg-side .gvid { object-fit: contain; }
 @media (max-width: 760px) {
   .gg-2 { grid-template-columns: 1fr; }
   /* impilate: ogni video prende tutta la riga, sempre col proprio formato */
