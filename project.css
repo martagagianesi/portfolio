@@ -348,16 +348,18 @@ nav {
 .gg-2 { grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
 .gg-2 .gi { aspect-ratio: 1100/595; border-radius: 10px; }
 .gvid { width: 100%; height: 100%; object-fit: cover; display: block; background: #111; }
-/* due registrazioni affiancate: stessa cornice, il formato lo decide il video */
-.gg-side { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.gg-side .gi { aspect-ratio: 4 / 3; border-radius: 12px; background: #111; }
-.gg-side .gvid { object-fit: contain; }
+/* due registrazioni affiancate: ognuna con il proprio rapporto d'aspetto,
+   cosi' nessuna viene ne' tagliata ne' incorniciata di nero */
+.gg-side { grid-template-columns: 2fr 0.8fr; grid-template-rows: auto; gap: 22px; align-items: start; }
+.gg-side .gi { border-radius: 12px; background: #111; }
+.gg-side .gi-desk  { aspect-ratio: 1920 / 931; }
+.gg-side .gi-phone { aspect-ratio: 540 / 960; }
+.gg-side .gvid { object-fit: cover; }
 @media (max-width: 760px) {
   .gg-2 { grid-template-columns: 1fr; }
-  /* impilate: ogni video prende tutta la riga con il proprio formato */
-  .gg-side { grid-template-columns: 1fr; gap: 30px; }
-  .gg-side .gi { aspect-ratio: auto; }
-  .gg-side .gvid { height: auto; }
+  /* impilate: ogni video prende tutta la riga, sempre col proprio formato */
+  .gg.gg-side { grid-template-columns: 1fr; grid-template-rows: auto; gap: 30px; }
+  .gg-side .gi-phone { max-width: 320px; }
 }
 .gg-3 .gi img { object-position: center top; transition: transform 1s var(--ease); }
 .gg-3 .gi:hover img { transform: scale(1.03); }
@@ -457,7 +459,8 @@ nav {
   .cs-block, .cs-result { grid-template-columns: 140px 1fr; gap: 32px; }
   .cs-top { flex-direction: column; gap: 24px; }
   .cs-tags { justify-content: flex-start; }
-  .gg { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; }
+  /* la vecchia gallery a tre riquadri; quella a due video ha regole sue */
+  .gg:not(.gg-side) { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; }
   .gg-3 { gap: 12px; }
 }
 @media (max-width: 640px) {
