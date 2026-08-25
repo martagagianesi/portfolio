@@ -462,8 +462,6 @@ nav {
   .cs-block, .cs-result { grid-template-columns: 140px 1fr; gap: 32px; }
   .cs-top { flex-direction: column; gap: 24px; }
   .cs-tags { justify-content: flex-start; }
-  /* la vecchia gallery a tre riquadri; quella a due video ha regole sue */
-  .gg:not(.gg-side) { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; }
   .gg-3 { gap: 12px; }
 }
 @media (max-width: 640px) {
@@ -476,13 +474,16 @@ nav {
   .cs-block { grid-template-columns: 1fr; gap: 10px; padding: 32px 0; }
   .cs-result { grid-template-columns: 1fr; gap: 10px; padding: 28px 24px; }
   /* si stacca dalla nav e diventa una pill flottante:
-     fondo nero perche' deve leggersi sia sul bianco sia sul footer blu */
+     fondo nero perche' deve leggersi sia sul bianco sia sul footer blu.
+     Scorrendo verso il basso si toglie di mezzo (vedi project.js) */
   .pnav {
     position: fixed; bottom: 18px; right: var(--pad); z-index: 120;
     gap: 6px; padding: 5px; border-radius: 100px;
     background: var(--black); border: 1px solid rgba(255,255,255,.22);
     box-shadow: 0 10px 26px rgba(13,13,13,.3);
+    transition: transform .32s var(--ease), opacity .32s var(--ease);
   }
+  .pnav.pn-hide { transform: translateY(150%); opacity: 0; pointer-events: none; }
   .pn-arrow { border-color: rgba(255,255,255,.34); }
   .pn-item:active .pn-arrow { background: var(--lime); border-color: var(--lime); color: var(--black); }
   .pn-count { display: none; }
@@ -792,7 +793,7 @@ nav {
 @media (max-width: 430px) {
   .spec-facts { grid-template-columns: 1fr; gap: 16px; }
   .fh-screens { grid-template-columns: 1fr; }
-  .fh-screens img { height: auto; }
+  .fh-screens img { height: 420px; }
   }
 
 /* immagine con formato diverso dalle sorelle: mostrata intera su fondo proprio */

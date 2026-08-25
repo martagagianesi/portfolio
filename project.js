@@ -139,3 +139,29 @@
     });
   }
 })();
+
+/* Su mobile la pill di navigazione è fissa in basso a destra e finisce
+   sopra al testo che si sta leggendo. Scompare scorrendo verso il basso,
+   torna scorrendo verso l'alto o arrivando in fondo alla pagina. */
+(function () {
+  var pager = document.querySelector('.pnav');
+  if (!pager) return;
+  var mq = window.matchMedia('(max-width: 700px)');
+  var last = window.scrollY, ticking = false;
+
+  function update() {
+    ticking = false;
+    if (!mq.matches) { pager.classList.remove('pn-hide'); return; }
+    var y = window.scrollY;
+    var fondo = y + window.innerHeight >= document.body.scrollHeight - 90;
+    if (fondo || y < 130) pager.classList.remove('pn-hide');
+    else if (y > last + 6) pager.classList.add('pn-hide');
+    else if (y < last - 6) pager.classList.remove('pn-hide');
+    last = y;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', update);
+})();
